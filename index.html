@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרויקטים | יחד לכל הדרך</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --accent:#1f6f5c; --line:#e4e4e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Assistant","Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:56px 24px 32px; max-width:960px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:2rem; }
+  header p { margin:0; color:var(--muted); font-size:1.05rem; }
+  main { max-width:960px; margin:0 auto; padding:0 24px 64px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  a.card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; text-decoration:none; color:inherit; transition:border-color .15s, transform .15s; }
+  a.card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .card h2 { margin:0 0 6px; font-size:1.15rem; color:var(--accent); }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; line-height:1.5; }
+  .card .path { margin-top:12px; font-size:.8rem; color:var(--muted); direction:ltr; text-align:right; }
+  .empty { background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:32px; text-align:center; color:var(--muted); }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>הפרויקטים שלנו</h1>
+  <p>יחד לכל הדרך – כל הכלים והדפים במקום אחד</p>
+</header>
+<main>
+  <div id="list" class="grid"></div>
+</main>
+<footer>tochen.gavla.org.il</footer>
+<script>
+  fetch('projects.json', {cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .catch(function(){ return []; })
+    .then(function(projects){
+      var list = document.getElementById('list');
+      if (!projects.length) {
+        list.className = '';
+        list.innerHTML = '<div class="empty">עדיין אין פרויקטים. בקרוב יופיעו כאן.</div>';
+        return;
+      }
+      projects.forEach(function(p){
+        var a = document.createElement('a');
+        a.className = 'card';
+        a.href = '/' + p.slug + '/';
+        var h = document.createElement('h2'); h.textContent = p.title;
+        var d = document.createElement('p'); d.textContent = p.description || '';
+        var s = document.createElement('div'); s.className = 'path'; s.textContent = 'tochen.gavla.org.il/' + p.slug;
+        a.appendChild(h); a.appendChild(d); a.appendChild(s);
+        list.appendChild(a);
+      });
+    });
+</script>
+</body>
+</html>
